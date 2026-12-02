@@ -11,7 +11,7 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Building application'
-                sh 'echo Build process started'
+                sh 'docker --version'
             }
         }
 
