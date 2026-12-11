@@ -4,28 +4,19 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                echo 'Source code checkout stage'
+                checkout scm
             }
         }
 
-        stage('Build') {
+        stage('Build Docker Image') {
             steps {
-                echo 'Building application'
-                sh 'docker --version'
+                sh 'docker build -t my-app:${BUILD_NUMBER} .'
             }
         }
 
-        stage('Test') {
+        stage('Verify Image') {
             steps {
-                echo 'Testing application'
-                sh 'echo Tests passed'
-            }
-        }
-
-        stage('Deploy') {
-            steps {
-                echo 'Deployment stage'
-                sh 'echo Deployment completed'
+                sh 'docker images | grep my-app'
             }
         }
     }
