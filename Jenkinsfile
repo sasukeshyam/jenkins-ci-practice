@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        DOCKER_IMAGE = "sasukeshyam/my-app"
+        DOCKER_IMAGE = "shyampandit04/my-app"
         DOCKER_CREDS = credentials('dockerhub-creds')
         IMAGE_TAG = "${env.BUILD_NUMBER}"
     }
