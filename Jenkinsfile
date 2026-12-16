@@ -4,7 +4,7 @@ pipeline {
     environment {
         DOCKER_IMAGE = "shyampandit04/my-app"
         DOCKER_CREDS = credentials('dockerhub-creds')
-        IMAGE_TAG = "${env.BRANCH_NAME}-${env.BUILD_NUMBER}"
+        IMAGE_TAG = "${env.BRANCH_NAME.replaceAll('/', '-')}-${env.BUILD_NUMBER}"
     }
 
     stages {
