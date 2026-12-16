@@ -4,7 +4,7 @@ pipeline {
     environment {
         DOCKER_IMAGE = "shyampandit04/my-app"
         DOCKER_CREDS = credentials('dockerhub-creds')
-        IMAGE_TAG = "${env.BUILD_NUMBER}"
+        IMAGE_TAG = "${env.BRANCH_NAME}-${env.BUILD_NUMBER}"
     }
 
     stages {
@@ -21,6 +21,9 @@ pipeline {
         }
 
         stage('Push to DockerHub') {
+            when {
+                branch 'main'
+            }
             steps {
                 sh '''
                     echo "$DOCKER_CREDS_PSW" | docker login -u "$DOCKER_CREDS_USR" --password-stdin
@@ -30,6 +33,9 @@ pipeline {
         }
 
         stage('Deploy to Minikube') {
+            when {
+                branch 'main'
+            }
             steps {
                 sh '''
                     kubectl apply -f k8s-deploy.yaml
